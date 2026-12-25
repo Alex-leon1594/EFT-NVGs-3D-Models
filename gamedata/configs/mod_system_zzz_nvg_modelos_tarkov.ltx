@@ -3,26 +3,35 @@
 ; NO QUITAR este mod a mitad de partida: las gafas creadas con el guardan estos modelos en la partida
 ; y el juego se cierra al cargarla si faltan los archivos de meshes\dynamics\nvg\tarkov.
 
-; PNV-10T: modelo en el suelo
+; attach_*: colocacion en la cabeza del personaje (tercera persona), frente a los ojos.
+; hands_position*: baja la mano y la gafa juntas para que los oculares terminen a la altura de los ojos.
+
+; PNV-10T: modelo en el suelo y en la cabeza
 ![device_torch_nv_1]
 visual                      = dynamics\nvg\tarkov\pnv10t.ogf
+attach_angle_offset         = 3.1416, 0, -1.5708
+attach_position_offset      = 0.0642, -0.0007, 0.1843
 
-; Armasight N-15: modelo en el suelo
+; Armasight N-15: modelo en el suelo y en la cabeza
 ![device_torch_nv_2]
 visual                      = dynamics\nvg\tarkov\n15.ogf
+attach_angle_offset         = 3.1416, 0, -1.5708
+attach_position_offset      = 0.0765, 0.0004, 0.1618
 
-; GPNVG-18: modelo en el suelo
+; GPNVG-18: modelo en el suelo y en la cabeza
 ![device_torch_nv_3]
 visual                      = dynamics\nvg\tarkov\gpnvg18.ogf
+attach_angle_offset         = 3.1416, 0, -1.5708
+attach_position_offset      = 0.078, 0.0004, 0.1618
 
 ; PNV-10T: modelo en primera persona (copia de [anim_nvg_hud] con otro item_visual)
 [anim_nvg_hud_device_torch_nv_1]
 lh_lead_gun                 = true
 attach_place_idx            = 1
 
-hands_position              = 0, 0, 0
+hands_position              = 0, -0.018, 0
 hands_orientation           = 0, 0, 0
-hands_position_16x9         = 0, 0, 0
+hands_position_16x9         = 0, -0.018, 0
 hands_orientation_16x9      = 0, 0, 0
 
 item_visual                 = dynamics\nvg\tarkov\pnv10t_hud.ogf
@@ -52,9 +61,9 @@ cam_hide                    = liz\nvg\liz_nvg_cam_hide.anm
 lh_lead_gun                 = true
 attach_place_idx            = 1
 
-hands_position              = 0, 0, 0
+hands_position              = 0, -0.0035, 0
 hands_orientation           = 0, 0, 0
-hands_position_16x9         = 0, 0, 0
+hands_position_16x9         = 0, -0.0035, 0
 hands_orientation_16x9      = 0, 0, 0
 
 item_visual                 = dynamics\nvg\tarkov\gpnvg18_hud.ogf
