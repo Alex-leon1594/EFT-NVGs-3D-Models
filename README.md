@@ -1,43 +1,45 @@
 # EFT NVGs 3D Models
 
-Un modelo 3D distinto para cada gafa de visión nocturna de **S.T.A.L.K.E.R. Anomaly / GAMMA**, en la mano y en el suelo. En GAMMA, las tres comparten el mismo modelo.
+A different 3D model for each pair of night vision goggles in **S.T.A.L.K.E.R. Anomaly / GAMMA**, in the hand, on the head and on the ground. In GAMMA, all three share the same model.
 
-> **Uso personal. No redistribuir.** Los modelos y las texturas vienen de *Escape from Tarkov* y pertenecen a Battlestate Games. Este repositorio debe seguir siendo privado.
+> **Personal use only. Do not redistribute.** The models and textures come from *Escape from Tarkov* and belong to Battlestate Games. This repository must stay private.
 
-| Objeto | Gafas |
+| Item | Goggles |
 |---|---|
 | `device_torch_nv_1` | PNV-10T |
 | `device_torch_nv_2` | Armasight N-15 |
 | `device_torch_nv_3` | GPNVG-18 |
 
-La linterna de cabeza no cambia.
+The headlamp is not changed.
 
-## Requisitos
+## Requirements
 
-- **FDDA Redone**: la animación de ponerse y quitarse las gafas es la suya.
-- **BetterBeefsNVG** es opcional. Si está activo, la animación también sale al usar la tecla de visión nocturna.
+- **FDDA Redone**: provides the animation for putting the goggles on and taking them off.
+- **BetterBeefsNVG** is optional. If it is active, the animation also plays when you use the night vision key.
 
-Probado en GAMMA con DirectX 11 y NextRay Engine.
+Tested in GAMMA with DirectX 11 and NextRay Engine.
 
-## Instalación (Mod Organizer 2)
+## Installation (Mod Organizer 2)
 
-1. Cierra el juego.
-2. Copia la carpeta `gamedata` dentro de una carpeta nueva en `mods` y actualiza la lista de MO2.
-3. Activa el mod. No reemplaza archivos de otros mods.
+1. Close the game.
+2. Copy the `gamedata` folder into a new folder inside `mods`, then refresh the MO2 list.
+3. Enable the mod. It does not replace files from other mods.
 
-## Avisos
+**Updating from an older version:** delete the old `gamedata` folder first. Two files were renamed, and the old and new versions must not be installed together.
 
-- **No quites el mod a mitad de partida.** Las gafas creadas con él guardan su modelo en la partida, y el juego puede cerrarse al cargarla si faltan los archivos `.ogf`.
-- Las gafas que ya existían antes de instalarlo conservan el modelo antiguo en el suelo.
-- Al quitarse las gafas, la mano aparece una décima de segundo antes que ellas. Viene de la animación de FDDA.
+## Warnings
 
-## Cómo funciona
+- **Do not remove the mod mid-playthrough.** Goggles created with it store their model in the save, and the game may crash on load if the `.ogf` files are missing.
+- Goggles that already existed before you installed the mod keep the old model on the ground and on the head.
+- When you take the goggles off, the hand appears a tenth of a second before they do. This comes from the FDDA animation.
 
-- `configs/mod_system_zzz_nvg_modelos_tarkov.ltx` asigna el modelo del suelo (DLTX) y crea una sección `anim_nvg_hud_<objeto>` por gafa para la primera persona.
-- `scripts/zzz_nvg_modelos_tarkov.script` envuelve funciones de `z_beefs_nvgs` e `item_device` para usar esas secciones.
+## How it works
 
-## Créditos
+- `configs/mod_system_zzz_nvg_tarkov_models.ltx` sets the ground and head model and its position on the head (DLTX), and adds one `anim_nvg_hud_<item>` section per pair of goggles for first person.
+- `scripts/zzz_nvg_tarkov_models.script` wraps functions from `z_beefs_nvgs` and `item_device` to use those sections.
 
-- **Battlestate Games**: modelos y texturas originales.
-- **lizzardman** (FDDA Redone): animación, y esqueleto de los modelos en primera persona.
-- **theRealBeef** (Beef's NVG): sistema de visión nocturna.
+## Credits
+
+- **Battlestate Games**: original models and textures.
+- **lizzardman** (FDDA Redone): animation, and the skeleton of the first-person models.
+- **theRealBeef** (Beef's NVG): night vision system.

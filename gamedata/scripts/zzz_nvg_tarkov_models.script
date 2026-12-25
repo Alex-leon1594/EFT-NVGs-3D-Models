@@ -1,16 +1,16 @@
--- Usa un modelo distinto en primera persona para cada gafa de vision nocturna.
--- No reemplaza ningun script: envuelve funciones de z_beefs_nvgs e item_device.
--- Si una gafa no tiene seccion propia, se queda con el modelo original de FDDA.
+-- Uses a different first-person model for each pair of night vision goggles.
+-- Does not replace any script: it wraps functions from z_beefs_nvgs and item_device.
+-- Goggles without their own section keep the original FDDA model.
 
 local PREFIX = "anim_nvg_hud_"
-local KEY_WINDOW = 1500		-- ms desde que se pulsa la tecla en los que se acepta el cambio
+local KEY_WINDOW = 1500		-- ms after the key press during which the toggle is accepted
 local wrapped = false
-local key_time = nil		-- momento en que se pulso la tecla; nil si no esta pulsada o ya se uso
+local key_time = nil		-- time of the key press; nil if the key is not held or was already used
 
 local function wrap_action(name)
 	local original = z_beefs_nvgs[name]
 	if type(original) ~= "function" then
-		printf("! nvg_modelos_tarkov: no existe z_beefs_nvgs.%s", name)
+		printf("! nvg_tarkov_models: z_beefs_nvgs.%s does not exist", name)
 		return
 	end
 	z_beefs_nvgs[name] = function(section, ...)
@@ -22,9 +22,9 @@ local function wrap_action(name)
 	end
 end
 
--- El item_device.script de BetterBeefsNVG no activa play_animation (el de FDDA si), y sin eso
--- la tecla de vision nocturna cambia de estado sin animacion. Aqui se activa solo para la tecla:
--- los apagados por bateria, por soltar las gafas o por guardar el objeto siguen sin animacion.
+-- Beef's NVG item_device.script does not set play_animation (FDDA's does), and without it the
+-- night vision key toggles the goggles with no animation. It is set here for the key only:
+-- turning off due to an empty battery, dropping the goggles or stowing them stays unanimated.
 local function wrap_toggle()
 	local original = item_device.set_nightvision
 	if type(original) ~= "function" then return end

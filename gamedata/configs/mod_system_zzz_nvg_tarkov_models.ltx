@@ -1,30 +1,30 @@
-; Un modelo propio para cada gafa de vision nocturna.
-; Requiere FDDA Redone (animacion liz_nvg_hud). La linterna de cabeza no se toca.
-; NO QUITAR este mod a mitad de partida: las gafas creadas con el guardan estos modelos en la partida
-; y el juego se cierra al cargarla si faltan los archivos de meshes\dynamics\nvg\tarkov.
+; A separate model for each pair of night vision goggles.
+; Requires FDDA Redone (liz_nvg_hud animation). The headlamp is not changed.
+; DO NOT REMOVE this mod mid-playthrough: goggles created with it store these models in the save,
+; and the game crashes on load if the files in meshes\dynamics\nvg\tarkov are missing.
 
-; attach_*: colocacion en la cabeza del personaje (tercera persona), frente a los ojos.
-; hands_position*: baja la mano y la gafa juntas para que los oculares terminen a la altura de los ojos.
+; attach_*: placement on the character's head (third person), in front of the eyes.
+; hands_position*: lowers the hand and the goggles together so the eyepieces end at eye level.
 
-; PNV-10T: modelo en el suelo y en la cabeza
+; PNV-10T: model on the ground and on the head
 ![device_torch_nv_1]
 visual                      = dynamics\nvg\tarkov\pnv10t.ogf
 attach_angle_offset         = 3.1416, 0, -1.5708
 attach_position_offset      = 0.0642, -0.0007, 0.1843
 
-; Armasight N-15: modelo en el suelo y en la cabeza
+; Armasight N-15: model on the ground and on the head
 ![device_torch_nv_2]
 visual                      = dynamics\nvg\tarkov\n15.ogf
 attach_angle_offset         = 3.1416, 0, -1.5708
 attach_position_offset      = 0.0765, 0.0004, 0.1618
 
-; GPNVG-18: modelo en el suelo y en la cabeza
+; GPNVG-18: model on the ground and on the head
 ![device_torch_nv_3]
 visual                      = dynamics\nvg\tarkov\gpnvg18.ogf
 attach_angle_offset         = 3.1416, 0, -1.5708
 attach_position_offset      = 0.078, 0.0004, 0.1618
 
-; PNV-10T: modelo en primera persona (copia de [anim_nvg_hud] con otro item_visual)
+; PNV-10T: first-person model (copy of [anim_nvg_hud] with a different item_visual)
 [anim_nvg_hud_device_torch_nv_1]
 lh_lead_gun                 = true
 attach_place_idx            = 1
@@ -40,7 +40,7 @@ anm_show                    = liz_nvg_draw_hands, liz_nvg_draw
 anm_hide                    = liz_nvg_hide_hands, liz_nvg_hide
 cam_hide                    = liz\nvg\liz_nvg_cam_hide.anm
 
-; Armasight N-15: modelo en primera persona (copia de [anim_nvg_hud] con otro item_visual)
+; Armasight N-15: first-person model (copy of [anim_nvg_hud] with a different item_visual)
 [anim_nvg_hud_device_torch_nv_2]
 lh_lead_gun                 = true
 attach_place_idx            = 1
@@ -56,7 +56,7 @@ anm_show                    = liz_nvg_draw_hands, liz_nvg_draw
 anm_hide                    = liz_nvg_hide_hands, liz_nvg_hide
 cam_hide                    = liz\nvg\liz_nvg_cam_hide.anm
 
-; GPNVG-18: modelo en primera persona (copia de [anim_nvg_hud] con otro item_visual)
+; GPNVG-18: first-person model (copy of [anim_nvg_hud] with a different item_visual)
 [anim_nvg_hud_device_torch_nv_3]
 lh_lead_gun                 = true
 attach_place_idx            = 1
