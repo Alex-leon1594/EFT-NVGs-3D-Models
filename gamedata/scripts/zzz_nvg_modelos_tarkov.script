@@ -1,0 +1,61 @@
+-- Usa un modelo distinto en primera persona para cada gafa de vision nocturna.
+-- No reemplaza ningun script: envuelve funciones de z_beefs_nvgs e item_device.
+-- Si una gafa no tiene seccion propia, se queda con el modelo original de FDDA.
+
+local PREFIX = "anim_nvg_hud_"
+local KEY_WINDOW = 1500		-- ms desde que se pulsa la tecla en los que se acepta el cambio
+local wrapped = false
+local key_time = nil		-- momento en que se pulso la tecla; nil si no esta pulsada o ya se uso
+
+local function wrap_action(name)
+	local original = z_beefs_nvgs[name]
+	if type(original) ~= "function" then
+		printf("! nvg_modelos_tarkov: no existe z_beefs_nvgs.%s", name)
+		return
+	end
+	z_beefs_nvgs[name] = function(section, ...)
+		local action = original(section, ...)
+		if action and section and ini_sys:section_exist(PREFIX .. section) then
+			action.sec = PREFIX .. section
+		end
+		return action
+	end
+end
+
+-- El item_device.script de BetterBeefsNVG no activa play_animation (el de FDDA si), y sin eso
+-- la tecla de vision nocturna cambia de estado sin animacion. Aqui se activa solo para la tecla:
+-- los apagados por bateria, por soltar las gafas o por guardar el objeto siguen sin animacion.
+local function wrap_toggle()
+	local original = item_device.set_nightvision
+	if type(original) ~= "function" then return end
+	item_device.set_nightvision = function(section, state)
+		if key_time and time_global() - key_time < KEY_WINDOW then
+			key_time = nil
+			z_beefs_nvgs.play_animation = true
+		end
+		original(section, state)
+		z_beefs_nvgs.play_animation = false
+	end
+end
+
+local function on_key_press(key)
+	if dik_to_bind(key) == key_bindings.kNIGHT_VISION then
+		key_time = time_global()
+	end
+end
+
+local function on_key_release(key)
+	if dik_to_bind(key) == key_bindings.kNIGHT_VISION then
+		key_time = nil
+	end
+end
+
+function on_game_start()
+	if wrapped or not z_beefs_nvgs then return end
+	wrapped = true
+	wrap_action("get_template_action_nvg_enable")
+	wrap_action("get_template_action_nvg_disable")
+	wrap_toggle()
+	RegisterScriptCallback("on_key_press", on_key_press)
+	RegisterScriptCallback("on_key_release", on_key_release)
+end

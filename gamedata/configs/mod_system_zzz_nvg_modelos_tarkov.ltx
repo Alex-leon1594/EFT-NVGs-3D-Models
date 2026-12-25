@@ -1,0 +1,64 @@
+; Un modelo propio para cada gafa de vision nocturna.
+; Requiere FDDA Redone (animacion liz_nvg_hud). La linterna de cabeza no se toca.
+; NO QUITAR este mod a mitad de partida: las gafas creadas con el guardan estos modelos en la partida
+; y el juego se cierra al cargarla si faltan los archivos de meshes\dynamics\nvg\tarkov.
+
+; PNV-10T: modelo en el suelo
+![device_torch_nv_1]
+visual                      = dynamics\nvg\tarkov\pnv10t.ogf
+
+; Armasight N-15: modelo en el suelo
+![device_torch_nv_2]
+visual                      = dynamics\nvg\tarkov\n15.ogf
+
+; GPNVG-18: modelo en el suelo
+![device_torch_nv_3]
+visual                      = dynamics\nvg\tarkov\gpnvg18.ogf
+
+; PNV-10T: modelo en primera persona (copia de [anim_nvg_hud] con otro item_visual)
+[anim_nvg_hud_device_torch_nv_1]
+lh_lead_gun                 = true
+attach_place_idx            = 1
+
+hands_position              = 0, 0, 0
+hands_orientation           = 0, 0, 0
+hands_position_16x9         = 0, 0, 0
+hands_orientation_16x9      = 0, 0, 0
+
+item_visual                 = dynamics\nvg\tarkov\pnv10t_hud.ogf
+
+anm_show                    = liz_nvg_draw_hands, liz_nvg_draw
+anm_hide                    = liz_nvg_hide_hands, liz_nvg_hide
+cam_hide                    = liz\nvg\liz_nvg_cam_hide.anm
+
+; Armasight N-15: modelo en primera persona (copia de [anim_nvg_hud] con otro item_visual)
+[anim_nvg_hud_device_torch_nv_2]
+lh_lead_gun                 = true
+attach_place_idx            = 1
+
+hands_position              = 0, 0, 0
+hands_orientation           = 0, 0, 0
+hands_position_16x9         = 0, 0, 0
+hands_orientation_16x9      = 0, 0, 0
+
+item_visual                 = dynamics\nvg\tarkov\n15_hud.ogf
+
+anm_show                    = liz_nvg_draw_hands, liz_nvg_draw
+anm_hide                    = liz_nvg_hide_hands, liz_nvg_hide
+cam_hide                    = liz\nvg\liz_nvg_cam_hide.anm
+
+; GPNVG-18: modelo en primera persona (copia de [anim_nvg_hud] con otro item_visual)
+[anim_nvg_hud_device_torch_nv_3]
+lh_lead_gun                 = true
+attach_place_idx            = 1
+
+hands_position              = 0, 0, 0
+hands_orientation           = 0, 0, 0
+hands_position_16x9         = 0, 0, 0
+hands_orientation_16x9      = 0, 0, 0
+
+item_visual                 = dynamics\nvg\tarkov\gpnvg18_hud.ogf
+
+anm_show                    = liz_nvg_draw_hands, liz_nvg_draw
+anm_hide                    = liz_nvg_hide_hands, liz_nvg_hide
+cam_hide                    = liz\nvg\liz_nvg_cam_hide.anm

@@ -1,0 +1,5 @@
+# Local Mod Organizer 2 data
+meta.ini
+*.bak
+Thumbs.db
+desktop.ini
