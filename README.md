@@ -1,6 +1,6 @@
 # EFT NVGs 3D Models
 
-A different 3D model for each pair of night vision goggles in **S.T.A.L.K.E.R. Anomaly / GAMMA**, in the hand, on the head and on the ground. In GAMMA, all three share the same model.
+A different 3D model for each pair of night vision goggles in **S.T.A.L.K.E.R. Anomaly / GAMMA**, on the head and on the ground. In GAMMA, all three share the same model.
 
 > **Personal use only. Do not redistribute.** The models and textures come from *Escape from Tarkov* and belong to Battlestate Games. This repository must stay private.
 
